@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adarsha & Smruthi - South Indian Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-light: #fff3b0;
+      --gold-mid: #f4c430;
+      --gold-dark: #b8860b;
+      --maroon-deep: #3d040e;
+      --maroon-rich: #6b0819;
+      --emerald-deep: #063b27;
+      --cream-card: rgba(25, 4, 10, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #160206;
+      color: #fff8e7;
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 12px;
+    }
+
+    /* Main Video Stage */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 84vh;
+      max-height: 780px;
+      min-height: 600px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 0 2px var(--gold-dark), 0 0 25px rgba(244, 196, 48, 0.35);
+      background: radial-gradient(circle at center, var(--maroon-rich), var(--maroon-deep));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Generated South Indian Silk & Temple Background */
+    .bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transform: scale(1.04);
+      animation: slowPanZoom 24s ease-in-out infinite alternate;
+      filter: brightness(0.78) contrast(1.08);
+    }
+
+    @keyframes slowPanZoom {
+      0% { transform: scale(1.02) translateY(0px); }
+      100% { transform: scale(1.1) translateY(-10px); }
+    }
+
+    /* Dark Vignette Overlay for Text Legibility */
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(42, 3, 11, 0.58) 0%, rgba(22, 1, 6, 0.86) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ornate Golden Inner Frame */
+    .ornate-border {
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(244, 196, 48, 0.65);
+      border-radius: 14px;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: inset 0 0 18px rgba(244, 196, 48, 0.25);
+    }
+
+    .ornate-border::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(255, 243, 176, 0.45);
+      border-radius: 10px;
+    }
+
+    /* Floating Petals & Sparkles Canvas */
+    #particlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top Progress Bar (Video Timeline) */
+    .timeline-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      padding: 20px 22px 6px;
+    }
+
+    .timeline-segment {
+      flex: 1;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 4px;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 22px;
+    }
+
+    .auspicious-header {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Slides Viewport */
+    .slides-wrapper {
+      position: relative;
+      z-index: 6;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 26px;
+      text-align: center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 10px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Decorative SVG Divider */
+    .kolam-divider {
+      width: 160px;
+      height: 24px;
+      margin: 10px auto;
+      fill: none;
+      stroke: var(--gold-mid);
+    }
+
+    /* Typography Styles */
+    .shloka {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .title-badge {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      background: linear-gradient(180deg, #fff9d6 0%, #f4c430 55%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+      margin: 4px 0 12px;
+    }
+
+    .blessing-text {
+      font-size: 1.18rem;
+      line-height: 1.5;
+      color: #fff6e0;
+      max-width: 310px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .couple-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe680 50%, #d49b1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9));
+      line-height: 1.2;
+    }
+
+    .ampersand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--gold-mid);
+      margin: 2px 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .info-card {
+      background: rgba(36, 3, 10, 0.65);
+      border: 1px solid rgba(244, 196, 48, 0.5);
+      border-radius: 16px;
+      padding: 18px 16px;
+      width: 100%;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .section-label {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      color: var(--gold-mid);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .date-highlight {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff9e6;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .event-row {
+      margin: 10px 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(244, 196, 48, 0.25);
+    }
+
+    .event-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .event-time {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .venue-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff7dc;
+      line-height: 1.4;
+      margin: 6px 0;
+    }
+
+    .venue-address {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f4c430, #c89116);
+      color: #2b0209;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(244, 196, 48, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .map-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 196, 48, 0.6);
+    }
+
+    .closing-note {
+      font-size: 1.16rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: #fff8e7;
+      margin-bottom: 14px;
+    }
+
+    .sign-off {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.15rem;
+      color: var(--gold-mid);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Bottom Video Playback Controls */
+    .controls-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px 20px;
+      background: linear-gradient(to top, rgba(20, 1, 5, 0.9), transparent);
+    }
+
+    .ctrl-btn {
+      background: rgba(244, 196, 48, 0.16);
+      border: 1px solid rgba(244, 196, 48, 0.55);
+      color: var(--gold-light);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+
+    .slide-indicator {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255, 243, 176, 0.85);
+      letter-spacing: 1px;
+    }
+
+    /* Diya Flame Flicker */
+    .diya-glow {
+      animation: flicker 1.6s infinite alternate ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(0.95) rotate(-1deg); opacity: 0.88; }
+      100% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-stage" id="videoStage">
+    <!-- Generated South Indian Traditional Background -->
+    <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTplZjM5NjRkN2I5NTBjNTZjOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1NDdmZjMwMzM2ODowMDA2NjNmYjZiOTcwNmVmEAIYASIKaW1hZ2UvanBlZw==" alt="South Indian Wedding Temple Decor" class="bg-image" />
+    <div class="vignette-overlay"></div>
+    <div class="ornate-border"></div>
+
+    <!-- Floating Jasmine & Marigold Petals Canvas -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Video Timeline Segments -->
+    <div class="timeline-container">
+      <div class="timeline-segment" data-slide="0"><div class="timeline-fill" id="fill-0"></div></div>
+      <div class="timeline-segment" data-slide="1"><div class="timeline-fill" id="fill-1"></div></div>
+      <div class="timeline-segment" data-slide="2"><div class="timeline-fill" id="fill-2"></div></div>
+      <div class="timeline-segment" data-slide="3"><div class="timeline-fill" id="fill-3"></div></div>
+    </div>
+
+    <!-- Top Header -->
+    <div class="top-bar">
+      <span class="auspicious-header">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ • ಶುಭ ವಿವಾಹ ॥</span>
+    </div>
+
+    <!-- Animated Video Slides -->
+    <div class="slides-wrapper">
+
+      <!-- SLIDE 1: Auspicious Welcome & Couple Names -->
+      <div class="slide active" id="slide-0">
+        <!-- Decorative Temple Arch / Lotus Motif -->
+        <svg width="64" height="54" viewBox="0 0 64 54" fill="none" style="margin-bottom: 6px;">
+          <path d="M32 6C26 16 26 26 32 34C38 26 38 16 32 6Z" fill="#f4c430"/>
+          <path d="M32 14C20 20 16 30 24 38C28 32 30 22 32 14Z" fill="#ffd966" opacity="0.85"/>
+          <path d="M32 14C44 20 48 30 40 38C36 32 34 22 32 14Z" fill="#ffd966" opacity="0.85"/>
+          <path d="M16 42Q32 48 48 42" stroke="#f4c430" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="title-badge">WEDDING INVITATION</div>
+        <p class="blessing-text">
+          With the blessings of our families,<br>
+          we joyfully invite you to celebrate<br>
+          the wedding of
+        </p>
+
+        <svg class="kolam-divider" viewBox="0 0 200 24">
+          <path d="M10 12 Q55 2 100 12 T190 12" stroke-width="1.5"/>
+          <circle cx="100" cy="12" r="4" fill="#f4c430"/>
+          <circle cx="65" cy="10" r="2" fill="#fff3b0"/>
+          <circle cx="135" cy="14" r="2" fill="#fff3b0"/>
+        </svg>
+
+        <div class="couple-name">ADARSHA</div>
+        <div class="ampersand">&amp;</div>
+        <div class="couple-name">SMRUTHI</div>
+      </div>
+
+      <!-- SLIDE 2: Auspicious Muhurtham & Wedding Lunch -->
+      <div class="slide" id="slide-1">
+        <div class="section-label">Auspicious Occasion</div>
+        <div class="title-badge" style="font-size: 1.2rem;">SAVE THE DATE</div>
+
+        <div class="info-card">
+          <div class="date-highlight">Wednesday, 27th January 2027</div>
+
+          <div class="event-row">
+            <div class="event-title">✦ Muhurtham ✦</div>
+            <div class="event-time">9:30 AM – 10:30 AM</div>
+          </div>
+
+          <div class="event-row">
+            <div class="event-title">✦ Wedding Lunch ✦</div>
+            <div class="event-time">12:15 PM onwards</div>
+          </div>
+        </div>
+
+        <svg class="kolam-divider" viewBox="0 0 200 24" style="margin-top: 16px;">
+          <path d="M20 12 L90 12 M110 12 L180 12" stroke-width="1.4"/>
+          <polygon points="100,5 107,12 100,19 93,12" fill="#f4c430"/>
+        </svg>
+      </div>
+
+      <!-- SLIDE 3: Venue & Interactive Location -->
+      <div class="slide" id="slide-2">
+        <div class="section-label">Wedding Venue</div>
+        <div class="title-badge" style="font-size: 1.2rem;">WHERE WE GATHER</div>
+
+        <div class="info-card">
+          <!-- Temple Gopuram Icon -->
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="margin-bottom: 6px;">
+            <path d="M24 4L18 14H30L24 4Z" fill="#f4c430"/>
+            <rect x="15" y="15" width="18" height="6" rx="1" stroke="#f4c430" stroke-width="1.5"/>
+            <rect x="12" y="22" width="24" height="7" rx="1" stroke="#f4c430" stroke-width="1.5"/>
+            <rect x="9" y="30" width="30" height="12" rx="1" stroke="#f4c430" stroke-width="1.5"/>
+            <path d="M21 42V34H27V42" stroke="#fff3b0" stroke-width="1.5"/>
+          </svg>
+
+          <div class="venue-name">Sri. Madhava Mangala<br>Sabha Bhavana</div>
+          <div class="venue-address">Sigandur Road, Sagar</div>
+
+          <a href="https://maps.app.goo.gl/3vQM5mnVLTKAT59" target="_blank" rel="noopener noreferrer" class="map-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Open Google Maps Location
+          </a>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: Warm Closing & Family Blessings -->
+      <div class="slide" id="slide-3">
+        <!-- Lit Brass Diya SVG -->
+        <svg class="diya-glow" width="60" height="52" viewBox="0 0 60 52" fill="none" style="margin-bottom: 8px;">
+          <path d="M30 4C26 12 26 18 30 22C34 18 34 12 30 4Z" fill="#ffdf5d"/>
+          <path d="M30 9C28 13 28 17 30 19C32 17 32 13 30 9Z" fill="#ffffff"/>
+          <path d="M12 26C12 35 20 40 30 40C40 40 48 35 48 26H12Z" fill="#d49b1a"/>
+          <rect x="24" y="40" width="12" height="4" rx="2" fill="#f4c430"/>
+          <rect x="18" y="44" width="24" height="3" rx="1.5" fill="#b8860b"/>
+        </svg>
+
+        <div class="info-card">
+          <p class="closing-note">
+            “Your gracious presence and blessings<br>
+            will make our special day<br>
+            even more memorable.”
+          </p>
+
+          <svg class="kolam-divider" viewBox="0 0 200 20" style="margin: 8px auto;">
+            <path d="M25 10 Q100 2 175 10" stroke-width="1.3"/>
+            <circle cx="100" cy="6" r="3" fill="#f4c430"/>
+          </svg>
+
+          <div style="font-size: 1.05rem; color: #ffe9b3;">With love,</div>
+          <div class="sign-off">Adarsha &amp; Smruthi</div>
+          <div style="font-size: 1.05rem; color: #ffe9b3; margin-top: 2px;">and our families</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Playback Bar -->
+    <div class="controls-bar">
+      <button class="ctrl-btn" id="prevBtn" aria-label="Previous Slide">❮</button>
+      <button class="ctrl-btn" id="playPauseBtn" aria-label="Pause or Play">❚❚</button>
+      <span class="slide-indicator" id="slideCounter">1 / 4</span>
+      <button class="ctrl-btn" id="replayBtn" aria-label="Replay Video">↻</button>
+      <button class="ctrl-btn" id="nextBtn" aria-label="Next Slide">❯</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. FLOATING JASMINE & MARIGOLD PETALS PARTICLE SYSTEM
+     */
+    const canvas = document.getElementById('particlesCanvas');
+    const pCtx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      const stage = document.getElementById('videoStage');
+      canvas.width = stage.clientWidth;
+      canvas.height = stage.clientHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Petal {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -15;
+        this.size = 3 + Math.random() * 5;
+        this.speedY = 0.55 + Math.random() * 1.1;
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.04;
+        // Marigold orange, gold, and white jasmine petals
+        const palette = ['#ffb703', '#fb8500', '#fff8e7', '#ffd166'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.alpha = 0.45 + Math.random() * 0.45;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.angle) * 0.35;
+        this.angle += this.spin;
+        if (this.y > canvas.height + 15) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        pCtx.save();
+        pCtx.translate(this.x, this.y);
+        pCtx.rotate(this.angle);
+        pCtx.globalAlpha = this.alpha;
+        pCtx.fillStyle = this.color;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      }
+    }
+
+    for (let i = 0; i < 38; i++) {
+      particles.push(new Petal());
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /**
+     * 2. VIDEO STORY SLIDESHOW CONTROLLER (Auto-Starts Immediately)
+     */
+    const totalSlides = 4;
+    const slideDuration = 6000; // 6 seconds per scene (24s total loop)
+    let currentSlide = 0;
+    let isVideoPlaying = true;
+    let slideElapsed = 0;
+    let lastTimestamp = null;
+
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const slideCounter = document.getElementById('slideCounter');
+
+    function showSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      slideElapsed = 0;
+
+      for (let i = 0; i < totalSlides; i++) {
+        const slideEl = document.getElementById(`slide-${i}`);
+        const fillEl = document.getElementById(`fill-${i}`);
+        if (i === currentSlide) {
+          slideEl.classList.add('active');
+          fillEl.style.width = '0%';
+        } else {
+          slideEl.classList.remove('active');
+          fillEl.style.width = i < currentSlide ? '100%' : '0%';
+        }
+      }
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+
+    function videoLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      if (isVideoPlaying) {
+        slideElapsed += delta;
+        const pct = Math.min((slideElapsed / slideDuration) * 100, 100);
+        const activeFill = document.getElementById(`fill-${currentSlide}`);
+        if (activeFill) activeFill.style.width = `${pct}%`;
+
+        if (slideElapsed >= slideDuration) {
+          showSlide(currentSlide + 1);
+        }
+      }
+      requestAnimationFrame(videoLoop);
+    }
+    requestAnimationFrame(videoLoop);
+
+    // Play / Pause Video
+    playPauseBtn.addEventListener('click', () => {
+      isVideoPlaying = !isVideoPlaying;
+      playPauseBtn.textContent = isVideoPlaying ? '❚❚' : '▶';
+    });
+
+    // Next / Prev / Replay Controls
+    prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+    replayBtn.addEventListener('click', () => {
+      isVideoPlaying = true;
+      playPauseBtn.textContent = '❚❚';
+      showSlide(0);
+    });
+
+    // Click Timeline Segments directly
+    document.querySelectorAll('.timeline-segment').forEach(seg => {
+      seg.addEventListener('click', () => {
+        const target = parseInt(seg.getAttribute('data-slide'), 10);
+        showSlide(target);
+      });
+    });
+  </script>
+</body>
+</html>
